@@ -47,7 +47,6 @@ type Port struct {
 	ProfileName string     `json:"profileName"`
 }
 type portStatus struct {
-	Port       float64 `json:"id"`
 	LinkStatus float64 `json:"linkStatus"`
 	LinkSpeed  float64 `json:"linkSpeed"`
 	PoePower   float64 `json:"poePower"`
