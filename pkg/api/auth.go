@@ -100,12 +100,18 @@ func (c *Client) Login() error {
 		return err
 	}
 
-	c.token = logindata.Result.Token
+	if logindata.ErrorCode != 0 || logindata.Result.Token == "" {
+		return fmt.Errorf("login failed with error code %d: %s", logindata.ErrorCode, logindata.Msg)
+	}
+
+	c.token.Store(logindata.Result.Token)
 	return nil
 }
 
 type loginResponse struct {
-	Result loginResult `json:"result"`
+	ErrorCode int         `json:"errorCode"`
+	Msg       string      `json:"msg"`
+	Result    loginResult `json:"result"`
 }
 type loginResult struct {
 	Token string `json:"token"`
